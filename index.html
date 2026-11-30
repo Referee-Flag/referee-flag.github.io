@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SR-Bedarf Flag Football</title>
+<style>
+/* VOICE  work tool for club officials, plain and exact
+   IDEA   the referee crew roster ("Aufgebot"): one striped jersey per required official
+   PICTURE rows of black-and-white jerseys per licence level, solid = covered, dashed = missing
+   COLOUR white ground, black ink, SAF red as top band and accent, F3 red, F4 grey
+   TYPE   Archivo wide 800 for titles and figures, Archivo for text
+   LAYOUT red band with title and club select; figures left, jerseys right; tables below; stacks under 760px */
+/* Archivo (Ausschnitt, 800 / 112%), SIL Open Font License 1.1, (c) 2020 The Archivo Project Authors */
+@font-face{font-family:ArchivoX;font-style:normal;font-weight:800;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f10);--ink:light-dark(#111111,#f1f1f1);--mute:light-dark(#5d5d5d,#a9a9a9);--rule:light-dark(#dcdcdc,#333);--red:#e30613;--panel:light-dark(#f5f5f4,#19191b);--f2:light-dark(#111111,#f1f1f1);--f3:#e30613;--f4:light-dark(#8a8a8a,#8f8f8f);--line:light-dark(#111111,#e9e9e9)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--red);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:20px 40px;align-items:end}
+h1{font-family:ArchivoX,"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+header p{margin:8px 0 0;font-size:16px;opacity:.92}
+label.sel{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+select{width:100%;font:600 17px/1.2 "Helvetica Neue",Arial,sans-serif;padding:12px 40px 12px 14px;min-height:48px;border:2px solid #fff;border-radius:6px;background:#fff;color:#111;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#111 50%),linear-gradient(135deg,#111 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat}
+select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+header select:focus-visible{outline-color:#fff}
+.res{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 48px;align-items:start}
+.big{font-family:ArchivoX,"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:clamp(64px,9vw,104px);line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cap{font-size:16px;color:var(--mute);margin:4px 0 18px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;border-top:2px solid var(--ink);padding-top:12px;font-size:16px}
+.kv b{font-family:ArchivoX,"Helvetica Neue",Arial,sans-serif;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums;text-align:right}
+.kv .bad{color:var(--red)}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin-bottom:16px;flex-wrap:wrap}
+.seg button{font:600 15px "Helvetica Neue",Arial,sans-serif;padding:10px 14px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.crew{display:grid;gap:14px}
+.lane{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.tag{font-family:ArchivoX,"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:22px;color:#fff;border-radius:4px;text-align:center;padding:6px 0;line-height:1}
+.tag small{display:block;font:500 13px "Helvetica Neue",Arial,sans-serif;margin-top:4px;opacity:.9}
+.t-F2{background:var(--f2);color:var(--bg)}.t-F3{background:var(--f3)}.t-F4{background:var(--f4)}
+.shirts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.shirts svg{width:36px;height:40px;flex:none}
+.shirts .none,.shirts .spare{font-size:14px;color:var(--mute);margin-left:4px}
+.ok use{fill:url(#stripes);stroke:var(--line);stroke-width:1.4}
+.miss use{fill:color-mix(in srgb,var(--red) 8%,transparent);stroke:var(--red);stroke-width:1.6;stroke-dasharray:3 2.5}
+@media (prefers-reduced-motion:no-preference){.shirts svg{animation:pop .35s ease-out backwards}@keyframes pop{from{transform:translateY(6px);opacity:0}}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:18px;height:20px}
+h2{font-family:ArchivoX,"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:26px;line-height:1.1;letter-spacing:-.01em;margin:0 0 6px}
+.note{color:var(--mute);font-size:15px;margin:0 0 14px;max-width:70ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+th{font-weight:700;border-bottom:2px solid var(--ink);vertical-align:bottom;line-height:1.25}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.n{white-space:nowrap}
+tfoot td{font-weight:800;border-top:2px solid var(--ink);border-bottom:0}
+td.bad{color:var(--red);font-weight:700}
+.lg{display:inline-block;min-width:2.6em;font-weight:700}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--red);vertical-align:middle;cursor:pointer}
+.cb{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+.rules{background:var(--panel)}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 36px}
+.rgrid h3{font-size:17px;margin:0 0 6px}
+.rgrid p,.rgrid ul{margin:0;font-size:15px}
+.rgrid ul{padding-left:18px}
+footer{font-size:14px;color:var(--mute)}
+@media (max-width:980px){.two{grid-template-columns:minmax(0,1fr)}.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){header .wrap,.res{grid-template-columns:minmax(0,1fr)}.rgrid{grid-template-columns:minmax(0,1fr)}.lane{grid-template-columns:52px minmax(0,1fr)}.shirts svg{width:30px;height:34px}}
+@media (max-width:600px){table{font-size:14px}th,td{padding:7px 5px}}
+.teams{max-width:860px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="stripes" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#fff"/><rect width="3.5" height="7" fill="#111"/></pattern>
+    <symbol id="shirt" viewBox="0 0 40 44"><path d="M14 2.5 8 5 1.5 11.5 6.5 18.5 10.5 15.5V42h19V15.5l4 3 5-7L32 5 26 2.5Q20 8 14 2.5Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Schiedsrichter-Bedarf 2027</h1>
+      
+      <p>Flag Football · Wie viele lizenzierte Schiedsrichter*innen jeder Verein nach SRFF Art. 5 stellen muss.</p>
+    </div>
+    <div>
+      <label class="sel" for="club">Verein wählen</label>
+      <select id="club"></select>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="wrap res">
+      <div>
+        <div class="big" id="total">0</div>
+        <p class="cap" id="totcap">Schiedsrichter*innen benötigt</p>
+        <div class="kv">
+          
+          <span>Teams</span><b id="teamNum">0</b>
+          <span>davon im 1. Meisterschaftsjahr</span><b id="firstNum">0</b>
+        </div>
+      </div>
+      <div>
+        
+        <div class="crew" id="crew"></div>
+        
+        <div class="legend">
+          <span><svg class="ok" viewBox="0 0 40 44"><use href="#shirt"/></svg>eine lizenzierte Person</span>
+          <span>Höhere Lizenz deckt tiefere Stufe ab</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="teams">
+        <h2>Teams und Pflicht</h2>
+        <p class="note" id="teamNote">Pro Team die Mindestzahl je Lizenzstufe. Im 1. Meisterschaftsjahr gilt eine tiefere Pflicht.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Team</th><th>Liga</th><th>1. Jahr</th><th class="n">F2</th><th class="n">F3</th><th class="n">F4</th><th class="n">Total</th></tr></thead>
+          <tbody id="tbody"></tbody>
+          <tfoot id="tfoot"></tfoot>
+        </table></div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="band rules">
+    <div class="wrap">
+      <h2>So wird gerechnet</h2>
+      <p class="note">Schiedsrichterreglement Flag Football (SRFF) vom 18. Oktober 2025, Art. 5, mit Anpassung: Teams der NFFL D stellen keine F2.</p>
+      <div class="rgrid">
+        <div><h3>NFFL A, W, B, C</h3><p>5 pro Team: 1× F2, 1× F3, 3× F4.<br>Im 1. Meisterschaftsjahr: 2× F3, 3× F4.</p></div>
+        <div><h3>NFFL D</h3><p>5 pro Team: 2× F3, 3× F4.<br>Keine F2-Pflicht.</p></div>
+        <div><h3>Junioren U16, U13, U11</h3><p>2 pro Team: 1× F3, 1× F4.<br>Im 1. Meisterschaftsjahr: 2× F4.</p></div>
+        <div><h3>Lizenzstufen</h3><p>Die Stufen sind Mindeststufen. F1 zählt als F2, F2 als F3, F3 als F4. Die F2 muss mindestens fünf Meisterschaftsspiele leiten.</p></div>
+        <div><h3>Neue Vereine</h3><p>Teams neuer Vereine sind als 1. Meisterschaftsjahr vorausgewählt. Das Häkchen lässt sich pro Team ändern.</p></div>
+        
+        <div><h3>Einsätze</h3><p>Jeder Club leitet die ihm von der Spielplankommission zugeteilten Spiele. Abtausch oder Ersatz durch andere Clubs nur mit schriftlicher Zustimmung der Schiedsrichter- oder Spielplankommission.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="band">
+    <div class="wrap">Stand: Teamanmeldungen 2027 vom 16.11.2026 · Angaben ohne Gewähr, massgebend sind Reglement und Schiedsrichterkommission.</div>
+  </footer>
+</main>
+
+<script type="application/json" id="data">{"clubs":["Aemme Buzzards","AFC Bienna Jets","AFC Geneva Whoppers","AFC St. Gallen Bears","Argovia Pirates","ASVZ Birds","ASVZ Blackbirds","Basel Barbarians","Basel Spartans","Baselland Pioneers","Bern Grizzlies","Blackbucks Uni Bern","Calanda Broncos","Fraumatt Legions","Fribourg Cardinals","Geneva Seahawks","Gladiators Basel","La Chaux-de-Fonds Hornets","Lake Zurich Red Scorpions","Langenthal Invaders","Latena Wolves","Limmat Lightning","LUCAF Owls","Lugano Rebels","Luzern Lions","Luzern Pikes","Midland Bouncers","Morges Bandits","Neuchâtel Knights","Niederbipp Ducks","Rafz Bulldogs","Soly Rhinos","Thun Tigers","Thurgau Grenadiers","Thurgauer Generals","Valais Dragons","Winterthur Warriors","Zorros Züri","Zurich Renegades"],"new":["Fribourg Cardinals","Latena Wolves","Morges Bandits","Thurgau Grenadiers","Valais Dragons"],"teams":[{"t":"Aemme Buzzards I","l":"B","c":"Aemme Buzzards"},{"t":"Aemme Buzzards II","l":"C","c":"Aemme Buzzards"},{"t":"Aemme Buzzards Oldies & Baldies","l":"D","c":"Aemme Buzzards"},{"t":"Capital Teddys (Bienna Jets)","l":"B","c":"AFC Bienna Jets"},{"t":"Bienna Jets Ultimate","l":"D","c":"AFC Bienna Jets"},{"t":"AFC Bienna Jets","l":"U16","c":"AFC Bienna Jets"},{"t":"AFC Bienna Jets","l":"U13","c":"AFC Bienna Jets"},{"t":"AFC Geneva Whoppers","l":"W","c":"AFC Geneva Whoppers"},{"t":"AFC Geneva Whoppers","l":"U16","c":"AFC Geneva Whoppers"},{"t":"AFC Geneva Whoppers","l":"U13","c":"AFC Geneva Whoppers"},{"t":"AFC St. Gallen Bears Ultimate","l":"B","c":"AFC St. Gallen Bears"},{"t":"St. Gallen Bears United","l":"D","c":"AFC St. Gallen Bears"},{"t":"AFC St. Gallen Bears","l":"U16","c":"AFC St. Gallen Bears"},{"t":"AFC St. Gallen Bears","l":"U13","c":"AFC St. Gallen Bears"},{"t":"Argovia Pirates Atlantic","l":"B","c":"Argovia Pirates"},{"t":"Argovia Pirates Pacific","l":"D","c":"Argovia Pirates"},{"t":"Argovia Pirates","l":"U16","c":"Argovia Pirates"},{"t":"Argovia Pirates","l":"U13","c":"Argovia Pirates"},{"t":"Argovia Pirates","l":"U11","c":"Argovia Pirates"},{"t":"ASVZ Mockingbirds A","l":"A","c":"ASVZ Birds"},{"t":"ASVZ Nightbirds","l":"W","c":"ASVZ Birds"},{"t":"ASVZ Blackbirds","l":"A","c":"ASVZ Blackbirds"},{"t":"Basel Barbarians","l":"D","c":"Basel Barbarians"},{"t":"Basel Spartans","l":"A","c":"Basel Spartans"},{"t":"Baselland Pioneers","l":"C","c":"Baselland Pioneers"},{"t":"Bern Grizzlies","l":"U13","c":"Bern Grizzlies"},{"t":"Blackbucks Gold","l":"A","c":"Blackbucks Uni Bern"},{"t":"Blackbucks W","l":"W","c":"Blackbucks Uni Bern"},{"t":"Blackbucks White","l":"B","c":"Blackbucks Uni Bern"},{"t":"Blackbucks Black","l":"C","c":"Blackbucks Uni Bern"},{"t":"Calanda Broncos","l":"U13","c":"Calanda Broncos"},{"t":"Calanda Broncos","l":"U11","c":"Calanda Broncos"},{"t":"Fraumatt Legions","l":"D","c":"Fraumatt Legions"},{"t":"Fraumatt Legions Black","l":"U16","c":"Fraumatt Legions"},{"t":"Fraumatt Legions Red","l":"U16","c":"Fraumatt Legions"},{"t":"Fraumatt Legions","l":"U13","c":"Fraumatt Legions"},{"t":"Fraumatt Legions","l":"U11","c":"Fraumatt Legions"},{"t":"Fribourg Cardinals","l":"D","c":"Fribourg Cardinals"},{"t":"Geneva Seahawks","l":"W","c":"Geneva Seahawks"},{"t":"Gladiators Basel","l":"U16","c":"Gladiators Basel"},{"t":"Gladiators Basel","l":"U13","c":"Gladiators Basel"},{"t":"La Chaux-de-Fonds Hornets","l":"U13","c":"La Chaux-de-Fonds Hornets"},{"t":"Lake Zurich Red Scorpions","l":"D","c":"Lake Zurich Red Scorpions"},{"t":"Lake Zurich Red Scorpions U16","l":"U16","c":"Lake Zurich Red Scorpions"},{"t":"Lake Zurich Red Scorpions","l":"U13","c":"Lake Zurich Red Scorpions"},{"t":"Lake Zurich Red Scorpions","l":"U11","c":"Lake Zurich Red Scorpions"},{"t":"Langenthal Invaders","l":"U16","c":"Langenthal Invaders"},{"t":"Langenthal Invaders","l":"U13","c":"Langenthal Invaders"},{"t":"Latena Wolves","l":"D","c":"Latena Wolves"},{"t":"Limmat Lightning W","l":"W","c":"Limmat Lightning"},{"t":"Limmat Lightning C","l":"C","c":"Limmat Lightning"},{"t":"LUCAF Owls","l":"U13","c":"LUCAF Owls"},{"t":"Lugano Rebels","l":"W","c":"Lugano Rebels"},{"t":"Lugano Rebels","l":"B","c":"Lugano Rebels"},{"t":"Lugano Rebels D D","l":"D","c":"Lugano Rebels"},{"t":"Luzern Lionesses","l":"W","c":"Luzern Lions"},{"t":"Luzern Lions","l":"U13","c":"Luzern Lions"},{"t":"Luzern Pikes","l":"A","c":"Luzern Pikes"},{"t":"Luzern Pikes Legacy","l":"C","c":"Luzern Pikes"},{"t":"Midland Bouncers Galaxy","l":"A","c":"Midland Bouncers"},{"t":"Midland Bouncers Unicorns","l":"B","c":"Midland Bouncers"},{"t":"Morges Bandits","l":"D","c":"Morges Bandits"},{"t":"Neuchâtel Knights","l":"W","c":"Neuchâtel Knights"},{"t":"Neuchâtel Knights","l":"C","c":"Neuchâtel Knights"},{"t":"Niederbipp Ducks","l":"D","c":"Niederbipp Ducks"},{"t":"Rafz Bulldogs A","l":"A","c":"Rafz Bulldogs"},{"t":"Rafz Bulldogs B","l":"D","c":"Rafz Bulldogs"},{"t":"Rafz Bulldogs","l":"U16","c":"Rafz Bulldogs"},{"t":"Rafz Bulldogs","l":"U13","c":"Rafz Bulldogs"},{"t":"Soly Rhinos","l":"C","c":"Soly Rhinos"},{"t":"Thun Tigers Ultimate","l":"C","c":"Thun Tigers"},{"t":"Thun Tigers","l":"U16","c":"Thun Tigers"},{"t":"Thun Tigers","l":"U13","c":"Thun Tigers"},{"t":"Thun Tigers","l":"U11","c":"Thun Tigers"},{"t":"Thurgau Grenadiers","l":"U13","c":"Thurgau Grenadiers"},{"t":"Thurgau Grenadiers Green","l":"U11","c":"Thurgau Grenadiers"},{"t":"Thurgau Grenadiers White","l":"U11","c":"Thurgau Grenadiers"},{"t":"Thurgauer Generals","l":"D","c":"Thurgauer Generals"},{"t":"Valais Dragons","l":"D","c":"Valais Dragons"},{"t":"Winterthur Warriors ONE","l":"A","c":"Winterthur Warriors"},{"t":"Winterthur Warriors Ladies I","l":"W","c":"Winterthur Warriors"},{"t":"Winterthur Warriors Ladies II","l":"W","c":"Winterthur Warriors"},{"t":"Winterthur Warriors Cardinal","l":"B","c":"Winterthur Warriors"},{"t":"Winterthur Warriors C","l":"C","c":"Winterthur Warriors"},{"t":"Winterthur Warriors","l":"U16","c":"Winterthur Warriors"},{"t":"Winterthur Warriors","l":"U13","c":"Winterthur Warriors"},{"t":"Winterthur Warriors","l":"U11","c":"Winterthur Warriors"},{"t":"Zorros Züri","l":"B","c":"Zorros Züri"},{"t":"Zurich Renegades A","l":"A","c":"Zurich Renegades"},{"t":"Zurich Renegades W","l":"W","c":"Zurich Renegades"},{"t":"Zurich Renegades B","l":"B","c":"Zurich Renegades"},{"t":"Zurich Renegades C","l":"D","c":"Zurich Renegades"},{"t":"Zurich Renegades Midnight Blue","l":"D","c":"Zurich Renegades"},{"t":"Zurich Renegades Blue","l":"U16","c":"Zurich Renegades"},{"t":"Zurich Renegades White","l":"U16","c":"Zurich Renegades"},{"t":"Zurich Renegades","l":"U13","c":"Zurich Renegades"},{"t":"Zurich Renegades","l":"U11","c":"Zurich Renegades"}]}</script>
+<script>
+{
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const LV = ['F2', 'F3', 'F4'];
+  const AKT = ['A', 'W', 'B', 'C'];
+  const NEW = new Set(D.new);
+  const firstYear = D.teams.map(t => NEW.has(t.c));
+  let mode = 'valid';
+  const FULL = !!D.lic;
+  const $ = id => document.getElementById(id);
+  const setT = (id, v) => { const e = $(id); if (e) e.textContent = v; };
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const slug = s => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const zero = () => ({F2: 0, F3: 0, F4: 0});
+  const sum = o => o.F2 + o.F3 + o.F4;
+
+  function need(league, fy) {
+    if (AKT.includes(league)) return fy ? {F2: 0, F3: 2, F4: 3} : {F2: 1, F3: 1, F4: 3};
+    if (league === 'D') return {F2: 0, F3: 2, F4: 3};
+    return fy ? {F2: 0, F3: 0, F4: 2} : {F2: 0, F3: 1, F4: 1};
+  }
+  // Höhere Lizenzen decken fehlende tiefere Stufen ab (F2 -> F3 -> F4)
+  function cover(n, h) {
+    const c = zero(), m = zero();
+    let spare = 0;
+    for (const L of LV) {
+      const avail = h[L] + spare;
+      c[L] = Math.min(avail, n[L]);
+      m[L] = n[L] - c[L];
+      spare = avail - c[L];
+    }
+    return {c, m, spare};
+  }
+
+  const sel = document.getElementById('club');
+  sel.innerHTML = D.clubs.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  const bySlug = Object.fromEntries(D.clubs.map(c => [slug(c), c]));
+  const fromHash = () => bySlug[location.hash.slice(1)];
+  sel.value = fromHash() || D.clubs[0];
+
+  const shirt = cls => `<svg class="${cls}" viewBox="0 0 40 44" aria-hidden="true"><use href="#shirt"/></svg>`;
+
+  function render() {
+    const club = sel.value;
+    const idx = D.teams.map((t, i) => i).filter(i => D.teams[i].c === club);
+    const tot = zero();
+    const rowsHtml = idx.map(i => {
+      const t = D.teams[i], n = need(t.l, firstYear[i]);
+      LV.forEach(L => tot[L] += n[L]);
+      return `<tr><td>${esc(t.t)}</td><td><span class="lg">${esc(t.l)}</span></td>
+        <td><label class="cb"><input type="checkbox" data-i="${i}" ${firstYear[i] ? 'checked' : ''} aria-label="1. Meisterschaftsjahr ${esc(t.t)}"></label></td>
+        ${LV.map(L => `<td class="n">${n[L] || '–'}</td>`).join('')}<td class="n"><b>${sum(n)}</b></td></tr>`;
+    }).join('');
+    document.getElementById('tbody').innerHTML = rowsHtml;
+    document.getElementById('tfoot').innerHTML = `<tr><td colspan="3">Total ${esc(club)}</td>${LV.map(L => `<td class="n">${tot[L]}</td>`).join('')}<td class="n">${sum(tot)}</td></tr>`;
+    const nFirst = idx.filter(i => firstYear[i]).length;
+    document.getElementById('teamNote').textContent = 'Pro Team die Mindestzahl je Lizenzstufe. Im 1. Meisterschaftsjahr gilt eine tiefere Pflicht' + (nFirst ? ` (hier bei ${nFirst} von ${idx.length} Teams angekreuzt).` : '.');
+
+    const nFirstAll = nFirst;
+    let cur = {c: tot, m: zero(), spare: 0}, cv, ca, lic;
+    if (FULL) {
+      lic = D.lic[club];
+      cv = cover(tot, lic.valid); ca = cover(tot, lic.all);
+      cur = mode === 'valid' ? cv : ca;
+      setT('okNum', sum(cur.c));
+      setT('missNum', sum(cur.m));
+      setT('okLabel', mode === 'valid' ? 'gedeckt mit Lizenzen gültig 2027' : 'gedeckt, wenn alle verlängern');
+    }
+    setT('total', sum(tot));
+    setT('teamNum', idx.length);
+    setT('firstNum', nFirstAll);
+
+    $('crew').innerHTML = LV.map(L => {
+      const ok = cur.c[L], miss = cur.m[L];
+      const shirts = tot[L] ? shirt('ok').repeat(ok) + shirt('miss').repeat(miss) : '<span class="none">keine Pflicht</span>';
+      const aria = FULL ? `${L}: ${ok} gedeckt, ${miss} fehlen` : `${L}: ${tot[L]} benötigt`;
+      return `<div class="lane"><div class="tag t-${L}">${L}<small>${tot[L]} nötig</small></div><div class="shirts" aria-label="${aria}">${shirts}</div></div>`;
+    }).join('') + (cur.spare ? `<div class="shirts"><span class="spare">Dazu ${cur.spare} weitere lizenzierte Person${cur.spare === 1 ? '' : 'en'} als Reserve.</span></div>` : '');
+
+    if (FULL) {
+      $('lbody').innerHTML = LV.map(L => `<tr><td><b>${L}</b></td><td class="n">${tot[L]}</td><td class="n">${lic.valid[L]}</td><td class="n">${lic.exp[L] || '–'}</td>
+        <td class="n${cv.m[L] ? ' bad' : ''}">${cv.m[L] || '–'}</td><td class="n${ca.m[L] ? ' bad' : ''}">${ca.m[L] || '–'}</td></tr>`).join('');
+      $('lfoot').innerHTML = `<tr><td>Total</td><td class="n">${sum(tot)}</td><td class="n">${sum(lic.valid)}</td><td class="n">${sum(lic.exp)}</td><td class="n">${sum(cv.m)}</td><td class="n">${sum(ca.m)}</td></tr>`;
+    }
+  }
+
+  sel.addEventListener('change', () => { location.hash = slug(sel.value); render(); });
+  window.addEventListener('hashchange', () => { const c = fromHash(); if (c) { sel.value = c; render(); } });
+  $('tbody').addEventListener('change', e => {
+    const i = e.target.dataset.i;
+    if (i !== undefined) { firstYear[+i] = e.target.checked; render(); }
+  });
+  if (FULL) {
+    const bV = $('mValid'), bA = $('mAll');
+    const setMode = m => { mode = m; bV.setAttribute('aria-pressed', m === 'valid'); bA.setAttribute('aria-pressed', m === 'all'); render(); };
+    bV.addEventListener('click', () => setMode('valid'));
+    bA.addEventListener('click', () => setMode('all'));
+  }
+  render();
+}
+</script>
+</body>
+</html>
