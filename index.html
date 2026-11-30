@@ -75,6 +75,8 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--red);vertical-ali
 .rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 36px}
 .rgrid h3{font-size:17px;margin:0 0 6px}
 .rgrid p,.rgrid ul{margin:0;font-size:15px}
+.rgrid .wide{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:18px}
+.rgrid .wide p{max-width:70ch}
 .rgrid ul{padding-left:18px}
 footer{font-size:14px;color:var(--mute)}
 @media (max-width:980px){.two{grid-template-columns:minmax(0,1fr)}.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -156,6 +158,7 @@ footer{font-size:14px;color:var(--mute)}
         <div><h3 data-t="r5h">Neue Vereine</h3><p data-t="r5">Teams neuer Vereine sind als 1. Meisterschaftsjahr vorausgewählt. Das Häkchen lässt sich pro Team ändern.</p></div>
         
         <div><h3 data-t="r6ph">Einsätze</h3><p data-t="r6p">Jeder Club leitet die ihm von der Spielplankommission zugeteilten Spiele. Abtausch oder Ersatz durch andere Clubs nur mit schriftlicher Zustimmung der Schiedsrichter- oder Spielplankommission.</p></div>
+        <div class="wide"><h3 data-t="r6ih">Ersatzabgaben</h3><p data-t="r6i">Fehlen nach Ablauf der Meldefrist Schiedsrichter*innen, erhebt die FFC pro fehlender Person eine Ersatzabgabe: für die ersten zwei je CHF 1'000, für jede weitere CHF 1'500.</p></div>
       </div>
     </div>
   </section>
@@ -194,7 +197,7 @@ footer{font-size:14px;color:var(--mute)}
       r3h: 'Junioren U16, U13, U11', r3: '2 pro Team: 1× F3, 1× F4.<br>Im 1. Meisterschaftsjahr: 2× F4.',
       r4h: 'Lizenzstufen', r4: 'Die Stufen sind Mindeststufen. F1 zählt als F2, F2 als F3, F3 als F4.',
       r5h: 'Neue Vereine', r5: 'Teams neuer Vereine sind als 1. Meisterschaftsjahr vorausgewählt. Das Häkchen lässt sich pro Team ändern.',
-      r6ih: 'Ersatzabgaben', r6i: "Fehlen Schiedsrichter*innen, erhebt die FFC Ersatzabgaben: für die ersten zwei je CHF 1'000, für jede weitere Person CHF 1'500.",
+      r6ih: 'Ersatzabgaben', r6i: "Fehlen nach Ablauf der Meldefrist Schiedsrichter*innen, erhebt die FFC pro fehlender Person eine Ersatzabgabe: für die ersten zwei je CHF 1'000, für jede weitere CHF 1'500.",
       r6ph: 'Einsätze', r6p: 'Jeder Club leitet die ihm von der Spielplankommission zugeteilten Spiele. Abtausch oder Ersatz durch andere Clubs nur mit schriftlicher Zustimmung der Schiedsrichter- oder Spielplankommission.',
       foot1: 'Stand: Teamanmeldungen 2027 vom 16.11.2026', foot2: 'Lizenzliste 2026', foot3: 'Angaben ohne Gewähr, massgebend sind Reglement und Schiedsrichterkommission.',
       okValid: 'gedeckt mit Lizenzen gültig 2027', okAll: 'gedeckt, wenn alle verlängern',
@@ -224,7 +227,7 @@ footer{font-size:14px;color:var(--mute)}
       r3h: 'Juniors U16, U13, U11', r3: '2 par équipe : 1× F3, 1× F4.<br>En 1re année de championnat : 2× F4.',
       r4h: 'Niveaux de licence', r4: 'Les niveaux sont des minimums. Une F1 compte comme une F2, une F2 comme une F3, une F3 comme une F4.',
       r5h: 'Nouveaux clubs', r5: 'Les équipes des nouveaux clubs sont présélectionnées comme étant en 1re année de championnat. La case peut être modifiée pour chaque équipe.',
-      r6ih: 'Contributions de remplacement', r6i: "S’il manque des arbitres, la FFC perçoit des contributions de remplacement : CHF 1'000 chacune pour les deux premières personnes, CHF 1'500 pour chaque personne supplémentaire.",
+      r6ih: 'Contributions de remplacement', r6i: "S’il manque des arbitres après l’expiration du délai d’annonce, la FFC perçoit une contribution de remplacement par personne manquante : CHF 1'000 chacune pour les deux premières, CHF 1'500 pour chaque personne supplémentaire.",
       r6ph: 'Engagements', r6p: 'Chaque club arbitre les matchs que lui attribue la commission du calendrier. Un échange ou un remplacement par d’autres clubs nécessite l’accord écrit de la commission des arbitres ou de la commission du calendrier.',
       foot1: 'État : inscriptions 2027 du 16.11.2026', foot2: 'liste des licences 2026', foot3: 'Sans garantie ; font foi le règlement et la commission des arbitres.',
       okValid: 'couverts par des licences valables en 2027', okAll: 'couverts si toutes sont renouvelées',
@@ -254,7 +257,7 @@ footer{font-size:14px;color:var(--mute)}
       r3h: 'Juniors U16, U13, U11', r3: '2 per team: 1× F3, 1× F4.<br>In a team’s 1st season: 2× F4.',
       r4h: 'Licence levels', r4: 'Levels are minimums. An F1 counts as an F2, an F2 as an F3, an F3 as an F4.',
       r5h: 'New clubs', r5: 'Teams of new clubs are pre-ticked as being in their 1st season. The tick can be changed for each team.',
-      r6ih: 'Replacement levies', r6i: 'If officials are missing, the FFC charges replacement levies: CHF 1,000 each for the first two, CHF 1,500 for each additional person.',
+      r6ih: 'Replacement levies', r6i: 'If officials are still missing after the registration deadline, the FFC charges a replacement levy per missing person: CHF 1,000 each for the first two, CHF 1,500 for each additional person.',
       r6ph: 'Assignments', r6p: 'Each club officiates the games assigned to it by the scheduling committee. Swaps or replacements by other clubs require written approval from the officiating committee or the scheduling committee.',
       foot1: 'As of: 2027 team registrations of 16 Nov 2026', foot2: '2026 licence list', foot3: 'No guarantee; the regulations and the officiating committee are authoritative.',
       okValid: 'covered by licences valid for 2027', okAll: 'covered if all are renewed',
